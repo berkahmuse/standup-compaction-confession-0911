@@ -11,10 +11,16 @@ ENTRY = (
 )
 
 
+def validate(text: str) -> str:
+    if not 1 <= len(text) <= 160 or "\n" in text:
+        raise ValueError(f"standup line length {len(text)} outside gate 1-160")
+    return text
+
+
 def main() -> None:
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    (output_dir / "entry.txt").write_text(validate(ENTRY), encoding="utf-8")
 
 
 if __name__ == "__main__":
